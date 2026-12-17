@@ -1,0 +1,74 @@
+S1 26s
+S2 26s
+S3 34s
+S4 30s
+S5 31s
+S6 18s
+S7 29s
+S8 26s
+S9 18s
+S10 20s
+S11 17s
+S12 15s
+S13 17s
+S14 17s
+S15 15s
+T1 DaLiA E4                win n= 64687 share={'retain': 0.168, 'not_verified': 0.194, 'flag': 0.638, 'discard': 0.0} MAE retain/flag/discard=[4.83, 9.37, None] caught=0.935 kept=0.213 C1=True C2=True | min C1=True C2=True
+T2 DaLiA true labels       win n= 64687 share={'retain': 0.179, 'not_verified': 0.243, 'flag': 0.577, 'discard': 0.0} MAE retain/flag/discard=[4.86, 8.94, None] caught=0.931 kept=0.227 C1=True C2=True | min C1=True C2=True
+T3 DaLiA no Q12            win n= 64687 share={'retain': 0.168, 'not_verified': 0.242, 'flag': 0.59, 'discard': 0.0} MAE retain/flag/discard=[4.83, 8.91, None] caught=0.935 kept=0.213 C1=True C2=True | min C1=True C2=True
+  Q12 tol 0.05 caught 0.935 kept 0.213 MAE retain 4.83
+  Q12 tol 0.1 caught 0.935 kept 0.213 MAE retain 4.83
+  Q12 tol 0.15 caught 0.935 kept 0.213 MAE retain 4.83
+  Q12 tol 0.2 caught 0.935 kept 0.213 MAE retain 4.83
+galaxyppg_watch P02
+galaxyppg_watch P03
+galaxyppg_watch P04
+galaxyppg_watch P05
+galaxyppg_watch P06
+galaxyppg_watch P07
+galaxyppg_watch P08
+galaxyppg_watch P09
+galaxyppg_watch P10
+galaxyppg_watch P11
+galaxyppg_watch P12
+galaxyppg_watch P13
+galaxyppg_watch P14
+galaxyppg_watch P15
+galaxyppg_watch P16
+galaxyppg_watch P17
+galaxyppg_watch P18
+galaxyppg_watch P19
+galaxyppg_watch P20
+galaxyppg_watch P21
+galaxyppg_watch P22
+galaxyppg_watch P23
+galaxyppg_watch P24
+T4 galaxyppg_watch         win n= 35957 share={'retain': 0.562, 'not_verified': 0.012, 'flag': 0.328, 'discard': 0.098} MAE retain/flag/discard=[1.32, 4.02, None] caught=0.859 kept=0.647 C1=True C2=True | min C1=True C2=True
+T4 galaxyppg_watch no Q12  win n= 35957 share={'retain': 0.562, 'not_verified': 0.013, 'flag': 0.326, 'discard': 0.098} MAE retain/flag/discard=[1.32, 4.03, None] caught=0.859 kept=0.647 C1=True C2=True | min C1=True C2=True
+T5 galaxyppg_watch BeliefPPG win n= 43606 share={'retain': 0.591, 'not_verified': 0.036, 'flag': 0.372, 'discard': 0.0} MAE retain/flag/discard=[3.99, 9.85, None] caught=0.754 kept=0.661 C1=True C2=True | min C1=True C2=True
+galaxyppg_e4 P02
+galaxyppg_e4 P03
+galaxyppg_e4 P04
+galaxyppg_e4 P05
+galaxyppg_e4 P06
+galaxyppg_e4 P07
+galaxyppg_e4 P08
+galaxyppg_e4 P09
+galaxyppg_e4 P10
+galaxyppg_e4 P11
+galaxyppg_e4 P12
+galaxyppg_e4 P13
+galaxyppg_e4 P14
+galaxyppg_e4 P15
+galaxyppg_e4 P16
+galaxyppg_e4 P17
+galaxyppg_e4 P18
+galaxyppg_e4 P19
+galaxyppg_e4 P20
+galaxyppg_e4 P21
+galaxyppg_e4 P22
+galaxyppg_e4 P23
+galaxyppg_e4 P24
+T4 galaxyppg_e4            win n= 43738 share={'retain': 0.551, 'not_verified': 0.044, 'flag': 0.363, 'discard': 0.042} MAE retain/flag/discard=[3.9, 12.09, 7.44] caught=0.789 kept=0.652 C1=False C2=True | min C1=True C2=True
+T4 galaxyppg_e4 no Q12     win n= 43738 share={'retain': 0.551, 'not_verified': 0.054, 'flag': 0.353, 'discard': 0.042} MAE retain/flag/discard=[3.9, 12.05, 7.44] caught=0.789 kept=0.652 C1=False C2=True | min C1=True C2=True
+T5 galaxyppg_e4 BeliefPPG  win n= 43658 share={'retain': 0.551, 'not_verified': 0.034, 'flag': 0.371, 'discard': 0.044} MAE retain/flag/discard=[4.07, 8.25, 4.69] caught=0.731 kept=0.608 C1=False C2=True | min C1=True C2=True

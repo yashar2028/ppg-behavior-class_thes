@@ -1,0 +1,54 @@
+{
+ "features": [
+  "steps_cur",
+  "steps_prev",
+  "steps_next"
+ ],
+ "epochs": {
+  "ppg_dalia": 2185,
+  "wisdm2019": 1822,
+  "pamap2": 831,
+  "galaxyppg_watch": 2013,
+  "galaxyppg_e4": 1982
+ },
+ "E2_pooled": {
+  "accuracy": 0.587,
+  "macro_f1": 0.534,
+  "per_class_recall": {
+   "cycling": 0.596,
+   "eating": 0.542,
+   "other_activity": 0.287,
+   "rest": 0.758,
+   "running": 0.914,
+   "stairs": 0.349,
+   "walking": 0.616
+  },
+  "group_accuracy": 0.9247622984704423,
+  "rest_as_active": 0.06,
+  "active_as_rest": 0.092
+ },
+ "E4_galaxyppg_watch": {
+  "accuracy": 0.886,
+  "macro_f1": 0.663,
+  "per_class_recall": {
+   "rest": 0.933,
+   "running": 0.726,
+   "walking": 0.117
+  },
+  "group_accuracy": 0.9816194734227521,
+  "rest_as_active": 0.017,
+  "active_as_rest": 0.026
+ },
+ "E4_galaxyppg_e4": {
+  "accuracy": 0.888,
+  "macro_f1": 0.663,
+  "per_class_recall": {
+   "rest": 0.932,
+   "running": 0.764,
+   "walking": 0.107
+  },
+  "group_accuracy": 0.9783047426841575,
+  "rest_as_active": 0.018,
+  "active_as_rest": 0.056
+ }
+}

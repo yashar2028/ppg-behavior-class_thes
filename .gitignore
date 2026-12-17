@@ -1,0 +1,13 @@
+# Python environments and caches
+.venv/
+.venv_beliefppg/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Data derived from the datasets (licences stay with the dataset authors).
+# Regenerate with the scripts in src/ and examples/ after downloading the datasets.
+output/**/*.parquet
+output/example_P02/
+output/example_lifesnaps/
+output/final_run/samples/

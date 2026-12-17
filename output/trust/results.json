@@ -1,0 +1,1359 @@
+{
+ "T1_dalia": {
+  "description": "T1 PPG-DaLiA, E4 heart rate, predicted labels, Q12 on",
+  "windows": {
+   "n": 64687,
+   "n_with_hr": 64687,
+   "share": {
+    "retain": 0.168,
+    "not_verified": 0.194,
+    "flag": 0.638,
+    "discard": 0.0
+   },
+   "per_decision": {
+    "flag": {
+     "n": 41270,
+     "mae": 9.37,
+     "median_ae": 5.87,
+     "mape": 10.33,
+     "share_large": 0.31
+    },
+    "not_verified": {
+     "n": 12562,
+     "mae": 14.11,
+     "median_ae": 7.83,
+     "mape": 12.67,
+     "share_large": 0.43
+    },
+    "retain": {
+     "n": 10855,
+     "mae": 4.83,
+     "median_ae": 2.93,
+     "mape": 7.32,
+     "share_large": 0.12
+    }
+   },
+   "all_values_mae": 9.53,
+   "large_errors_caught": 0.935,
+   "wrong_among_retained": 0.117,
+   "wrong_among_all": 0.304,
+   "good_values_kept": 0.213,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "minutes": {
+   "n": 2164,
+   "n_with_hr": 2164,
+   "share": {
+    "retain": 0.162,
+    "not_verified": 0.195,
+    "flag": 0.643,
+    "discard": 0.0
+   },
+   "per_decision": {
+    "flag": {
+     "n": 1391,
+     "mae": 8.21,
+     "median_ae": 4.49,
+     "mape": 8.96,
+     "share_large": 0.26
+    },
+    "not_verified": {
+     "n": 423,
+     "mae": 13.27,
+     "median_ae": 6.83,
+     "mape": 11.78,
+     "share_large": 0.4
+    },
+    "retain": {
+     "n": 350,
+     "mae": 3.46,
+     "median_ae": 1.58,
+     "mape": 5.43,
+     "share_large": 0.07
+    }
+   },
+   "all_values_mae": 8.43,
+   "large_errors_caught": 0.957,
+   "wrong_among_retained": 0.069,
+   "wrong_among_all": 0.26,
+   "good_values_kept": 0.203,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "by_behaviour_windows": {
+   "cycling": {
+    "n_flag": 1506.0,
+    "n_not_verified": 1936.0,
+    "n_retain": NaN,
+    "mae_flag": 14.18,
+    "mae_not_verified": 17.2,
+    "mae_retain": NaN
+   },
+   "other_activity": {
+    "n_flag": 1521.0,
+    "n_not_verified": 756.0,
+    "n_retain": 2.0,
+    "mae_flag": 11.41,
+    "mae_not_verified": 18.99,
+    "mae_retain": 2.28
+   },
+   "rest": {
+    "n_flag": 12371.0,
+    "n_not_verified": 104.0,
+    "n_retain": 7340.0,
+    "mae_flag": 6.51,
+    "mae_not_verified": 7.28,
+    "mae_retain": 4.55
+   },
+   "stairs": {
+    "n_flag": 1433.0,
+    "n_not_verified": 1773.0,
+    "n_retain": NaN,
+    "mae_flag": 27.52,
+    "mae_not_verified": 25.63,
+    "mae_retain": NaN
+   },
+   "walking": {
+    "n_flag": 1829.0,
+    "n_not_verified": 2834.0,
+    "n_retain": NaN,
+    "mae_flag": 11.62,
+    "mae_not_verified": 10.39,
+    "mae_retain": NaN
+   }
+  },
+  "people": 15
+ },
+ "T2_dalia_truelabels": {
+  "description": "T2 PPG-DaLiA, true labels",
+  "windows": {
+   "n": 64687,
+   "n_with_hr": 64687,
+   "share": {
+    "retain": 0.179,
+    "not_verified": 0.243,
+    "flag": 0.577,
+    "discard": 0.0
+   },
+   "per_decision": {
+    "flag": {
+     "n": 37353,
+     "mae": 8.94,
+     "median_ae": 5.76,
+     "mape": 10.13,
+     "share_large": 0.31
+    },
+    "not_verified": {
+     "n": 15736,
+     "mae": 14.36,
+     "median_ae": 7.98,
+     "mape": 12.78,
+     "share_large": 0.44
+    },
+    "retain": {
+     "n": 11598,
+     "mae": 4.86,
+     "median_ae": 2.96,
+     "mape": 7.34,
+     "share_large": 0.12
+    }
+   },
+   "all_values_mae": 9.53,
+   "large_errors_caught": 0.931,
+   "wrong_among_retained": 0.118,
+   "wrong_among_all": 0.304,
+   "good_values_kept": 0.227,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "minutes": {
+   "n": 2164,
+   "n_with_hr": 2164,
+   "share": {
+    "retain": 0.178,
+    "not_verified": 0.251,
+    "flag": 0.571,
+    "discard": 0.0
+   },
+   "per_decision": {
+    "flag": {
+     "n": 1236,
+     "mae": 7.61,
+     "median_ae": 4.43,
+     "mape": 8.69,
+     "share_large": 0.25
+    },
+    "not_verified": {
+     "n": 543,
+     "mae": 13.82,
+     "median_ae": 6.99,
+     "mape": 12.04,
+     "share_large": 0.41
+    },
+    "retain": {
+     "n": 385,
+     "mae": 3.46,
+     "median_ae": 1.63,
+     "mape": 5.36,
+     "share_large": 0.07
+    }
+   },
+   "all_values_mae": 8.43,
+   "large_errors_caught": 0.952,
+   "wrong_among_retained": 0.07,
+   "wrong_among_all": 0.26,
+   "good_values_kept": 0.223,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "by_behaviour_windows": {
+   "cycling": {
+    "n_flag": 763.0,
+    "n_not_verified": 2679.0,
+    "n_retain": NaN,
+    "mae_flag": 15.43,
+    "mae_not_verified": 16.01,
+    "mae_retain": NaN
+   },
+   "other_activity": {
+    "n_flag": 388.0,
+    "n_not_verified": 1891.0,
+    "n_retain": NaN,
+    "mae_flag": 13.79,
+    "mae_not_verified": 13.95,
+    "mae_retain": NaN
+   },
+   "rest": {
+    "n_flag": 11770.0,
+    "n_not_verified": 4.0,
+    "n_retain": 8041.0,
+    "mae_flag": 6.61,
+    "mae_not_verified": 55.59,
+    "mae_retain": 4.56
+   },
+   "stairs": {
+    "n_flag": 698.0,
+    "n_not_verified": 2508.0,
+    "n_retain": NaN,
+    "mae_flag": 26.77,
+    "mae_not_verified": 26.39,
+    "mae_retain": NaN
+   },
+   "walking": {
+    "n_flag": 1230.0,
+    "n_not_verified": 3433.0,
+    "n_retain": NaN,
+    "mae_flag": 12.37,
+    "mae_not_verified": 10.33,
+    "mae_retain": NaN
+   }
+  },
+  "people": 15
+ },
+ "T3_dalia_noQ12": {
+  "description": "T3 PPG-DaLiA, Q12 off",
+  "windows": {
+   "n": 64687,
+   "n_with_hr": 64687,
+   "share": {
+    "retain": 0.168,
+    "not_verified": 0.242,
+    "flag": 0.59,
+    "discard": 0.0
+   },
+   "per_decision": {
+    "flag": {
+     "n": 38171,
+     "mae": 8.91,
+     "median_ae": 5.62,
+     "mape": 9.98,
+     "share_large": 0.3
+    },
+    "not_verified": {
+     "n": 15661,
+     "mae": 14.31,
+     "median_ae": 8.38,
+     "mape": 13.06,
+     "share_large": 0.45
+    },
+    "retain": {
+     "n": 10855,
+     "mae": 4.83,
+     "median_ae": 2.93,
+     "mape": 7.32,
+     "share_large": 0.12
+    }
+   },
+   "all_values_mae": 9.53,
+   "large_errors_caught": 0.935,
+   "wrong_among_retained": 0.117,
+   "wrong_among_all": 0.304,
+   "good_values_kept": 0.213,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "minutes": {
+   "n": 2164,
+   "n_with_hr": 2164,
+   "share": {
+    "retain": 0.162,
+    "not_verified": 0.256,
+    "flag": 0.583,
+    "discard": 0.0
+   },
+   "per_decision": {
+    "flag": {
+     "n": 1261,
+     "mae": 7.51,
+     "median_ae": 4.29,
+     "mape": 8.45,
+     "share_large": 0.24
+    },
+    "not_verified": {
+     "n": 553,
+     "mae": 13.68,
+     "median_ae": 7.16,
+     "mape": 12.28,
+     "share_large": 0.42
+    },
+    "retain": {
+     "n": 350,
+     "mae": 3.46,
+     "median_ae": 1.58,
+     "mape": 5.43,
+     "share_large": 0.07
+    }
+   },
+   "all_values_mae": 8.43,
+   "large_errors_caught": 0.957,
+   "wrong_among_retained": 0.069,
+   "wrong_among_all": 0.26,
+   "good_values_kept": 0.203,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "by_behaviour_windows": {
+   "cycling": {
+    "n_flag": 1313.0,
+    "n_not_verified": 2129.0,
+    "n_retain": NaN,
+    "mae_flag": 13.53,
+    "mae_not_verified": 17.33,
+    "mae_retain": NaN
+   },
+   "other_activity": {
+    "n_flag": 1443.0,
+    "n_not_verified": 834.0,
+    "n_retain": 2.0,
+    "mae_flag": 10.93,
+    "mae_not_verified": 19.12,
+    "mae_retain": 2.28
+   },
+   "rest": {
+    "n_flag": 12359.0,
+    "n_not_verified": 116.0,
+    "n_retain": 7340.0,
+    "mae_flag": 6.51,
+    "mae_not_verified": 7.83,
+    "mae_retain": 4.55
+   },
+   "stairs": {
+    "n_flag": 1008.0,
+    "n_not_verified": 2198.0,
+    "n_retain": NaN,
+    "mae_flag": 28.43,
+    "mae_not_verified": 25.57,
+    "mae_retain": NaN
+   },
+   "walking": {
+    "n_flag": 920.0,
+    "n_not_verified": 3743.0,
+    "n_retain": NaN,
+    "mae_flag": 9.52,
+    "mae_not_verified": 11.2,
+    "mae_retain": NaN
+   }
+  },
+  "people": 15
+ },
+ "T4_galaxyppg_watch": {
+  "description": "T4 GalaxyPPG, Galaxy Watch heart rate",
+  "windows": {
+   "n": 39869,
+   "n_with_hr": 35957,
+   "share": {
+    "retain": 0.562,
+    "not_verified": 0.012,
+    "flag": 0.328,
+    "discard": 0.098
+   },
+   "per_decision": {
+    "flag": {
+     "n": 13068,
+     "mae": 4.02,
+     "median_ae": 1.5,
+     "mape": 4.1,
+     "share_large": 0.11
+    },
+    "not_verified": {
+     "n": 467,
+     "mae": 5.8,
+     "median_ae": 1.12,
+     "mape": 4.63,
+     "share_large": 0.13
+    },
+    "retain": {
+     "n": 22422,
+     "mae": 1.32,
+     "median_ae": 0.62,
+     "mape": 1.58,
+     "share_large": 0.01
+    }
+   },
+   "all_values_mae": 2.36,
+   "large_errors_caught": 0.859,
+   "wrong_among_retained": 0.01,
+   "wrong_among_all": 0.046,
+   "good_values_kept": 0.647,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "minutes": {
+   "n": 1339,
+   "n_with_hr": 1292,
+   "share": {
+    "retain": 0.58,
+    "not_verified": 0.007,
+    "flag": 0.327,
+    "discard": 0.087
+   },
+   "per_decision": {
+    "discard": {
+     "n": 69,
+     "mae": 13.49,
+     "median_ae": 7.56,
+     "mape": 10.46,
+     "share_large": 0.42
+    },
+    "flag": {
+     "n": 438,
+     "mae": 4.25,
+     "median_ae": 1.28,
+     "mape": 4.08,
+     "share_large": 0.11
+    },
+    "not_verified": {
+     "n": 9,
+     "mae": 1.69,
+     "median_ae": 0.81,
+     "mape": 1.28,
+     "share_large": 0.0
+    },
+    "retain": {
+     "n": 776,
+     "mae": 0.92,
+     "median_ae": 0.5,
+     "mape": 1.12,
+     "share_large": 0.01
+    }
+   },
+   "all_values_mae": 2.73,
+   "large_errors_caught": 0.94,
+   "wrong_among_retained": 0.006,
+   "wrong_among_all": 0.064,
+   "good_values_kept": 0.638,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "by_behaviour_windows": {
+   "rest": {
+    "n_flag": 8084.0,
+    "n_not_verified": 20.0,
+    "n_retain": 16991.0,
+    "mae_flag": 2.99,
+    "mae_not_verified": 5.14,
+    "mae_retain": 1.33
+   },
+   "running": {
+    "n_flag": 460.0,
+    "n_not_verified": 119.0,
+    "n_retain": NaN,
+    "mae_flag": 12.54,
+    "mae_not_verified": 10.63,
+    "mae_retain": NaN
+   },
+   "walking": {
+    "n_flag": 691.0,
+    "n_not_verified": 286.0,
+    "n_retain": NaN,
+    "mae_flag": 5.36,
+    "mae_not_verified": 4.26,
+    "mae_retain": NaN
+   }
+  },
+  "people": 21
+ },
+ "T4_galaxyppg_watch_noQ12": {
+  "description": "T4 Galaxy Watch, Q12 off",
+  "windows": {
+   "n": 39869,
+   "n_with_hr": 35957,
+   "share": {
+    "retain": 0.562,
+    "not_verified": 0.013,
+    "flag": 0.326,
+    "discard": 0.098
+   },
+   "per_decision": {
+    "flag": {
+     "n": 12997,
+     "mae": 4.03,
+     "median_ae": 1.5,
+     "mape": 4.11,
+     "share_large": 0.11
+    },
+    "not_verified": {
+     "n": 538,
+     "mae": 5.25,
+     "median_ae": 1.14,
+     "mape": 4.22,
+     "share_large": 0.11
+    },
+    "retain": {
+     "n": 22422,
+     "mae": 1.32,
+     "median_ae": 0.62,
+     "mape": 1.58,
+     "share_large": 0.01
+    }
+   },
+   "all_values_mae": 2.36,
+   "large_errors_caught": 0.859,
+   "wrong_among_retained": 0.01,
+   "wrong_among_all": 0.046,
+   "good_values_kept": 0.647,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "minutes": {
+   "n": 1339,
+   "n_with_hr": 1292,
+   "share": {
+    "retain": 0.58,
+    "not_verified": 0.008,
+    "flag": 0.326,
+    "discard": 0.087
+   },
+   "per_decision": {
+    "discard": {
+     "n": 69,
+     "mae": 13.49,
+     "median_ae": 7.56,
+     "mape": 10.46,
+     "share_large": 0.42
+    },
+    "flag": {
+     "n": 436,
+     "mae": 4.27,
+     "median_ae": 1.31,
+     "mape": 4.1,
+     "share_large": 0.11
+    },
+    "not_verified": {
+     "n": 11,
+     "mae": 1.44,
+     "median_ae": 0.81,
+     "mape": 1.11,
+     "share_large": 0.0
+    },
+    "retain": {
+     "n": 776,
+     "mae": 0.92,
+     "median_ae": 0.5,
+     "mape": 1.12,
+     "share_large": 0.01
+    }
+   },
+   "all_values_mae": 2.73,
+   "large_errors_caught": 0.94,
+   "wrong_among_retained": 0.006,
+   "wrong_among_all": 0.064,
+   "good_values_kept": 0.638,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "by_behaviour_windows": {
+   "rest": {
+    "n_flag": 8080.0,
+    "n_not_verified": 24.0,
+    "n_retain": 16991.0,
+    "mae_flag": 2.99,
+    "mae_not_verified": 4.42,
+    "mae_retain": 1.33
+   },
+   "running": {
+    "n_flag": 460.0,
+    "n_not_verified": 119.0,
+    "n_retain": NaN,
+    "mae_flag": 12.54,
+    "mae_not_verified": 10.63,
+    "mae_retain": NaN
+   },
+   "walking": {
+    "n_flag": 631.0,
+    "n_not_verified": 346.0,
+    "n_retain": NaN,
+    "mae_flag": 5.73,
+    "mae_not_verified": 3.78,
+    "mae_retain": NaN
+   }
+  },
+  "people": 21
+ },
+ "T4_galaxyppg_e4": {
+  "description": "T4 GalaxyPPG, E4 heart rate",
+  "windows": {
+   "n": 43784,
+   "n_with_hr": 43738,
+   "share": {
+    "retain": 0.551,
+    "not_verified": 0.044,
+    "flag": 0.363,
+    "discard": 0.042
+   },
+   "per_decision": {
+    "discard": {
+     "n": 1790,
+     "mae": 7.44,
+     "median_ae": 3.31,
+     "mape": 8.12,
+     "share_large": 0.21
+    },
+    "flag": {
+     "n": 15915,
+     "mae": 12.09,
+     "median_ae": 6.21,
+     "mape": 11.51,
+     "share_large": 0.37
+    },
+    "not_verified": {
+     "n": 1907,
+     "mae": 49.74,
+     "median_ae": 54.65,
+     "mape": 31.05,
+     "share_large": 0.79
+    },
+    "retain": {
+     "n": 24126,
+     "mae": 3.9,
+     "median_ae": 2.32,
+     "mape": 4.7,
+     "share_large": 0.09
+    }
+   },
+   "all_values_mae": 9.03,
+   "large_errors_caught": 0.789,
+   "wrong_among_retained": 0.087,
+   "wrong_among_all": 0.227,
+   "good_values_kept": 0.652,
+   "C1_ordering": false,
+   "C2_retained_mape_le_10": true
+  },
+  "minutes": {
+   "n": 1470,
+   "n_with_hr": 1416,
+   "share": {
+    "retain": 0.555,
+    "not_verified": 0.038,
+    "flag": 0.37,
+    "discard": 0.037
+   },
+   "per_decision": {
+    "flag": {
+     "n": 544,
+     "mae": 11.86,
+     "median_ae": 5.31,
+     "mape": 10.84,
+     "share_large": 0.36
+    },
+    "not_verified": {
+     "n": 56,
+     "mae": 59.21,
+     "median_ae": 71.95,
+     "mape": 35.93,
+     "share_large": 0.86
+    },
+    "retain": {
+     "n": 816,
+     "mae": 2.94,
+     "median_ae": 1.59,
+     "mape": 3.53,
+     "share_large": 0.06
+    }
+   },
+   "all_values_mae": 8.59,
+   "large_errors_caught": 0.83,
+   "wrong_among_retained": 0.061,
+   "wrong_among_all": 0.208,
+   "good_values_kept": 0.683,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "by_behaviour_windows": {
+   "rest": {
+    "n_discard": 823.0,
+    "n_flag": 8626.0,
+    "n_not_verified": 46.0,
+    "n_retain": 18976.0,
+    "mae_discard": 7.83,
+    "mae_flag": 8.55,
+    "mae_not_verified": 10.27,
+    "mae_retain": 4.0
+   },
+   "running": {
+    "n_discard": NaN,
+    "n_flag": 1396.0,
+    "n_not_verified": 1259.0,
+    "n_retain": NaN,
+    "mae_discard": NaN,
+    "mae_flag": 40.01,
+    "mae_not_verified": 58.75,
+    "mae_retain": NaN
+   },
+   "walking": {
+    "n_discard": NaN,
+    "n_flag": 978.0,
+    "n_not_verified": 349.0,
+    "n_retain": NaN,
+    "mae_discard": NaN,
+    "mae_flag": 10.38,
+    "mae_not_verified": 8.23,
+    "mae_retain": NaN
+   }
+  },
+  "people": 23
+ },
+ "T4_galaxyppg_e4_noQ12": {
+  "description": "T4 E4, Q12 off",
+  "windows": {
+   "n": 43784,
+   "n_with_hr": 43738,
+   "share": {
+    "retain": 0.551,
+    "not_verified": 0.054,
+    "flag": 0.353,
+    "discard": 0.042
+   },
+   "per_decision": {
+    "discard": {
+     "n": 1790,
+     "mae": 7.44,
+     "median_ae": 3.31,
+     "mape": 8.12,
+     "share_large": 0.21
+    },
+    "flag": {
+     "n": 15470,
+     "mae": 12.05,
+     "median_ae": 6.11,
+     "mape": 11.55,
+     "share_large": 0.37
+    },
+    "not_verified": {
+     "n": 2352,
+     "mae": 42.9,
+     "median_ae": 36.67,
+     "mape": 27.07,
+     "share_large": 0.72
+    },
+    "retain": {
+     "n": 24126,
+     "mae": 3.9,
+     "median_ae": 2.32,
+     "mape": 4.7,
+     "share_large": 0.09
+    }
+   },
+   "all_values_mae": 9.03,
+   "large_errors_caught": 0.789,
+   "wrong_among_retained": 0.087,
+   "wrong_among_all": 0.227,
+   "good_values_kept": 0.652,
+   "C1_ordering": false,
+   "C2_retained_mape_le_10": true
+  },
+  "minutes": {
+   "n": 1470,
+   "n_with_hr": 1416,
+   "share": {
+    "retain": 0.555,
+    "not_verified": 0.049,
+    "flag": 0.359,
+    "discard": 0.037
+   },
+   "per_decision": {
+    "flag": {
+     "n": 528,
+     "mae": 11.89,
+     "median_ae": 5.25,
+     "mape": 10.92,
+     "share_large": 0.36
+    },
+    "not_verified": {
+     "n": 72,
+     "mae": 48.48,
+     "median_ae": 51.78,
+     "mape": 29.77,
+     "share_large": 0.75
+    },
+    "retain": {
+     "n": 816,
+     "mae": 2.94,
+     "median_ae": 1.59,
+     "mape": 3.53,
+     "share_large": 0.06
+    }
+   },
+   "all_values_mae": 8.59,
+   "large_errors_caught": 0.83,
+   "wrong_among_retained": 0.061,
+   "wrong_among_all": 0.208,
+   "good_values_kept": 0.683,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "by_behaviour_windows": {
+   "rest": {
+    "n_discard": 823.0,
+    "n_flag": 8619.0,
+    "n_not_verified": 53.0,
+    "n_retain": 18976.0,
+    "mae_discard": 7.83,
+    "mae_flag": 8.55,
+    "mae_not_verified": 10.09,
+    "mae_retain": 4.0
+   },
+   "running": {
+    "n_discard": NaN,
+    "n_flag": 1235.0,
+    "n_not_verified": 1420.0,
+    "n_retain": NaN,
+    "mae_discard": NaN,
+    "mae_flag": 42.63,
+    "mae_not_verified": 54.35,
+    "mae_retain": NaN
+   },
+   "walking": {
+    "n_discard": NaN,
+    "n_flag": 740.0,
+    "n_not_verified": 587.0,
+    "n_retain": NaN,
+    "mae_discard": NaN,
+    "mae_flag": 11.8,
+    "mae_not_verified": 7.31,
+    "mae_retain": NaN
+   }
+  },
+  "people": 23
+ },
+ "T5_galaxyppg_watch_beliefppg": {
+  "description": "T5 Galaxy Watch PPG -> BeliefPPG",
+  "windows": {
+   "n": 43621,
+   "n_with_hr": 43606,
+   "share": {
+    "retain": 0.591,
+    "not_verified": 0.036,
+    "flag": 0.372,
+    "discard": 0.0
+   },
+   "per_decision": {
+    "flag": {
+     "n": 16231,
+     "mae": 9.85,
+     "median_ae": 5.67,
+     "mape": 10.38,
+     "share_large": 0.3
+    },
+    "not_verified": {
+     "n": 1588,
+     "mae": 23.08,
+     "median_ae": 5.74,
+     "mape": 14.56,
+     "share_large": 0.36
+    },
+    "retain": {
+     "n": 25787,
+     "mae": 3.99,
+     "median_ae": 2.93,
+     "mape": 4.93,
+     "share_large": 0.07
+    }
+   },
+   "all_values_mae": 6.87,
+   "large_errors_caught": 0.754,
+   "wrong_among_retained": 0.07,
+   "wrong_among_all": 0.168,
+   "good_values_kept": 0.661,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "minutes": {
+   "n": 1465,
+   "n_with_hr": 1465,
+   "share": {
+    "retain": 0.611,
+    "not_verified": 0.022,
+    "flag": 0.366,
+    "discard": 0.001
+   },
+   "per_decision": {
+    "discard": {
+     "n": 2,
+     "mae": 10.76,
+     "median_ae": 10.76,
+     "mape": 7.24,
+     "share_large": 0.5
+    },
+    "flag": {
+     "n": 536,
+     "mae": 9.31,
+     "median_ae": 3.71,
+     "mape": 8.84,
+     "share_large": 0.26
+    },
+    "not_verified": {
+     "n": 32,
+     "mae": 20.17,
+     "median_ae": 2.85,
+     "mape": 12.11,
+     "share_large": 0.28
+    },
+    "retain": {
+     "n": 895,
+     "mae": 2.23,
+     "median_ae": 1.54,
+     "mape": 2.78,
+     "share_large": 0.02
+    }
+   },
+   "all_values_mae": 5.23,
+   "large_errors_caught": 0.91,
+   "wrong_among_retained": 0.017,
+   "wrong_among_all": 0.113,
+   "good_values_kept": 0.677,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "by_behaviour_windows": {
+   "rest": {
+    "n_flag": 8833.0,
+    "n_not_verified": 45.0,
+    "n_retain": 19600.0,
+    "mae_flag": 8.56,
+    "mae_not_verified": 22.85,
+    "mae_retain": 3.95
+   },
+   "running": {
+    "n_flag": 1659.0,
+    "n_not_verified": 987.0,
+    "n_retain": NaN,
+    "mae_flag": 15.7,
+    "mae_not_verified": 27.3,
+    "mae_retain": NaN
+   },
+   "walking": {
+    "n_flag": 950.0,
+    "n_not_verified": 375.0,
+    "n_retain": NaN,
+    "mae_flag": 6.01,
+    "mae_not_verified": 5.71,
+    "mae_retain": NaN
+   }
+  },
+  "people": 23
+ },
+ "T5_galaxyppg_e4_beliefppg": {
+  "description": "T5 E4 PPG -> BeliefPPG",
+  "windows": {
+   "n": 43784,
+   "n_with_hr": 43658,
+   "share": {
+    "retain": 0.551,
+    "not_verified": 0.034,
+    "flag": 0.371,
+    "discard": 0.044
+   },
+   "per_decision": {
+    "discard": {
+     "n": 1806,
+     "mae": 4.69,
+     "median_ae": 2.94,
+     "mape": 5.13,
+     "share_large": 0.1
+    },
+    "flag": {
+     "n": 16236,
+     "mae": 8.25,
+     "median_ae": 5.08,
+     "mape": 8.48,
+     "share_large": 0.27
+    },
+    "not_verified": {
+     "n": 1472,
+     "mae": 23.29,
+     "median_ae": 5.82,
+     "mape": 14.46,
+     "share_large": 0.37
+    },
+    "retain": {
+     "n": 24144,
+     "mae": 4.07,
+     "median_ae": 2.92,
+     "mape": 5.0,
+     "share_large": 0.08
+    }
+   },
+   "all_values_mae": 6.3,
+   "large_errors_caught": 0.731,
+   "wrong_among_retained": 0.078,
+   "wrong_among_all": 0.161,
+   "good_values_kept": 0.608,
+   "C1_ordering": false,
+   "C2_retained_mape_le_10": true
+  },
+  "minutes": {
+   "n": 1470,
+   "n_with_hr": 1413,
+   "share": {
+    "retain": 0.555,
+    "not_verified": 0.027,
+    "flag": 0.378,
+    "discard": 0.041
+   },
+   "per_decision": {
+    "discard": {
+     "n": 3,
+     "mae": 38.8,
+     "median_ae": 3.97,
+     "mape": 20.79,
+     "share_large": 0.33
+    },
+    "flag": {
+     "n": 555,
+     "mae": 6.55,
+     "median_ae": 3.08,
+     "mape": 6.31,
+     "share_large": 0.19
+    },
+    "not_verified": {
+     "n": 39,
+     "mae": 28.67,
+     "median_ae": 2.87,
+     "mape": 17.14,
+     "share_large": 0.38
+    },
+    "retain": {
+     "n": 816,
+     "mae": 2.09,
+     "median_ae": 1.35,
+     "mape": 2.61,
+     "share_large": 0.02
+    }
+   },
+   "all_values_mae": 4.66,
+   "large_errors_caught": 0.87,
+   "wrong_among_retained": 0.022,
+   "wrong_among_all": 0.098,
+   "good_values_kept": 0.626,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "by_behaviour_windows": {
+   "rest": {
+    "n_discard": 823.0,
+    "n_flag": 8625.0,
+    "n_not_verified": 47.0,
+    "n_retain": 18976.0,
+    "mae_discard": 4.65,
+    "mae_flag": 6.39,
+    "mae_not_verified": 23.07,
+    "mae_retain": 4.0
+   },
+   "running": {
+    "n_discard": NaN,
+    "n_flag": 1705.0,
+    "n_not_verified": 950.0,
+    "n_retain": NaN,
+    "mae_discard": NaN,
+    "mae_flag": 16.23,
+    "mae_not_verified": 29.46,
+    "mae_retain": NaN
+   },
+   "walking": {
+    "n_discard": NaN,
+    "n_flag": 975.0,
+    "n_not_verified": 352.0,
+    "n_retain": NaN,
+    "mae_discard": NaN,
+    "mae_flag": 5.47,
+    "mae_not_verified": 4.06,
+    "mae_retain": NaN
+   }
+  },
+  "people": 23
+ },
+ "T6_wrist_exercise_beliefppg": {
+  "description": "T6 confirmation: PhysioNet wrist PPG during exercise (Shimmer3) -> BeliefPPG",
+  "windows": {
+   "n": 3332,
+   "n_with_hr": 3218,
+   "share": {
+    "retain": 0.0,
+    "not_verified": 0.223,
+    "flag": 0.742,
+    "discard": 0.034
+   },
+   "per_decision": {
+    "flag": {
+     "n": 2474,
+     "mae": 20.08,
+     "median_ae": 7.6,
+     "mape": 26.03,
+     "share_large": 0.43
+    },
+    "not_verified": {
+     "n": 744,
+     "mae": 44.23,
+     "median_ae": 37.17,
+     "mape": 47.56,
+     "share_large": 0.67
+    }
+   },
+   "all_values_mae": 25.66,
+   "large_errors_caught": 1.0,
+   "wrong_among_retained": null,
+   "wrong_among_all": 0.49,
+   "good_values_kept": 0.0,
+   "C1_ordering": null,
+   "C2_retained_mape_le_10": null
+  },
+  "minutes": {
+   "n": 118,
+   "n_with_hr": 117,
+   "share": {
+    "retain": 0.0,
+    "not_verified": 0.153,
+    "flag": 0.839,
+    "discard": 0.008
+   },
+   "per_decision": {
+    "flag": {
+     "n": 99,
+     "mae": 20.52,
+     "median_ae": 7.98,
+     "mape": 26.54,
+     "share_large": 0.45
+    },
+    "not_verified": {
+     "n": 18,
+     "mae": 46.66,
+     "median_ae": 55.97,
+     "mape": 48.57,
+     "share_large": 0.61
+    }
+   },
+   "all_values_mae": 24.54,
+   "large_errors_caught": 1.0,
+   "wrong_among_retained": null,
+   "wrong_among_all": 0.479,
+   "good_values_kept": 0.0,
+   "C1_ordering": null,
+   "C2_retained_mape_le_10": null
+  },
+  "by_behaviour_windows": {
+   "cycling": {
+    "n_flag": 1325,
+    "n_not_verified": 130,
+    "mae_flag": 5.22,
+    "mae_not_verified": 3.34
+   },
+   "running": {
+    "n_flag": 420,
+    "n_not_verified": 282,
+    "mae_flag": 15.05,
+    "mae_not_verified": 72.52
+   },
+   "walking": {
+    "n_flag": 729,
+    "n_not_verified": 332,
+    "mae_flag": 49.98,
+    "mae_not_verified": 36.21
+   }
+  },
+  "people": 19
+ },
+ "T3_q12_tolerance": {
+  "0.05": {
+   "n": 64687,
+   "n_with_hr": 64687,
+   "share": {
+    "retain": 0.168,
+    "not_verified": 0.215,
+    "flag": 0.617,
+    "discard": 0.0
+   },
+   "per_decision": {
+    "flag": {
+     "n": 39936,
+     "mae": 9.2,
+     "median_ae": 5.78,
+     "mape": 10.22,
+     "share_large": 0.31
+    },
+    "not_verified": {
+     "n": 13896,
+     "mae": 14.14,
+     "median_ae": 8.03,
+     "mape": 12.75,
+     "share_large": 0.44
+    },
+    "retain": {
+     "n": 10855,
+     "mae": 4.83,
+     "median_ae": 2.93,
+     "mape": 7.32,
+     "share_large": 0.12
+    }
+   },
+   "all_values_mae": 9.53,
+   "large_errors_caught": 0.935,
+   "wrong_among_retained": 0.117,
+   "wrong_among_all": 0.304,
+   "good_values_kept": 0.213,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "0.1": {
+   "n": 64687,
+   "n_with_hr": 64687,
+   "share": {
+    "retain": 0.168,
+    "not_verified": 0.194,
+    "flag": 0.638,
+    "discard": 0.0
+   },
+   "per_decision": {
+    "flag": {
+     "n": 41270,
+     "mae": 9.37,
+     "median_ae": 5.87,
+     "mape": 10.33,
+     "share_large": 0.31
+    },
+    "not_verified": {
+     "n": 12562,
+     "mae": 14.11,
+     "median_ae": 7.83,
+     "mape": 12.67,
+     "share_large": 0.43
+    },
+    "retain": {
+     "n": 10855,
+     "mae": 4.83,
+     "median_ae": 2.93,
+     "mape": 7.32,
+     "share_large": 0.12
+    }
+   },
+   "all_values_mae": 9.53,
+   "large_errors_caught": 0.935,
+   "wrong_among_retained": 0.117,
+   "wrong_among_all": 0.304,
+   "good_values_kept": 0.213,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "0.15": {
+   "n": 64687,
+   "n_with_hr": 64687,
+   "share": {
+    "retain": 0.168,
+    "not_verified": 0.175,
+    "flag": 0.658,
+    "discard": 0.0
+   },
+   "per_decision": {
+    "flag": {
+     "n": 42533,
+     "mae": 9.53,
+     "median_ae": 5.94,
+     "mape": 10.43,
+     "share_large": 0.32
+    },
+    "not_verified": {
+     "n": 11299,
+     "mae": 14.06,
+     "median_ae": 7.66,
+     "mape": 12.56,
+     "share_large": 0.43
+    },
+    "retain": {
+     "n": 10855,
+     "mae": 4.83,
+     "median_ae": 2.93,
+     "mape": 7.32,
+     "share_large": 0.12
+    }
+   },
+   "all_values_mae": 9.53,
+   "large_errors_caught": 0.935,
+   "wrong_among_retained": 0.117,
+   "wrong_among_all": 0.304,
+   "good_values_kept": 0.213,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  },
+  "0.2": {
+   "n": 64687,
+   "n_with_hr": 64687,
+   "share": {
+    "retain": 0.168,
+    "not_verified": 0.155,
+    "flag": 0.677,
+    "discard": 0.0
+   },
+   "per_decision": {
+    "flag": {
+     "n": 43777,
+     "mae": 9.59,
+     "median_ae": 5.96,
+     "mape": 10.44,
+     "share_large": 0.32
+    },
+    "not_verified": {
+     "n": 10055,
+     "mae": 14.34,
+     "median_ae": 7.78,
+     "mape": 12.74,
+     "share_large": 0.43
+    },
+    "retain": {
+     "n": 10855,
+     "mae": 4.83,
+     "median_ae": 2.93,
+     "mape": 7.32,
+     "share_large": 0.12
+    }
+   },
+   "all_values_mae": 9.53,
+   "large_errors_caught": 0.935,
+   "wrong_among_retained": 0.117,
+   "wrong_among_all": 0.304,
+   "good_values_kept": 0.213,
+   "C1_ordering": true,
+   "C2_retained_mape_le_10": true
+  }
+ }
+}

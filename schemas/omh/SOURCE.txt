@@ -1,0 +1,16 @@
+{
+ "source": "https://raw.githubusercontent.com/openmhealth/schemas/main/schema/omh/",
+ "licence": "Apache-2.0 (openmhealth/schemas)",
+ "fetched": "2026-12-11",
+ "x_links": {
+  "temporal-relationship-to-sleep-1.x.json": "temporal-relationship-to-sleep-1.0.json",
+  "temporal-relationship-to-physical-activity-1.x.json": "temporal-relationship-to-physical-activity-1.0.json",
+  "descriptive-statistic-1.x.json": "descriptive-statistic-1.2.json",
+  "time-frame-1.x.json": "time-frame-1.0.json",
+  "time-interval-1.x.json": "time-interval-1.0.json",
+  "part-of-day-1.x.json": "part-of-day-1.0.json",
+  "duration-unit-value-1.x.json": "duration-unit-value-1.0.json",
+  "unit-value-1.x.json": "unit-value-1.0.json",
+  "date-time-1.x.json": "date-time-1.0.json"
+ }
+}

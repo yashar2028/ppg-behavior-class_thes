@@ -1,0 +1,21 @@
+wrist_ppg_exercise s1_high_resistance_bike
+wrist_ppg_exercise s1_low_resistance_bike
+wrist_ppg_exercise s1_walk
+wrist_ppg_exercise s2_high_resistance_bike
+wrist_ppg_exercise s2_low_resistance_bike
+wrist_ppg_exercise s2_walk
+wrist_ppg_exercise s3_high_resistance_bike
+wrist_ppg_exercise s3_low_resistance_bike
+wrist_ppg_exercise s3_run
+wrist_ppg_exercise s3_walk
+wrist_ppg_exercise s4_run
+wrist_ppg_exercise s5_low_resistance_bike
+wrist_ppg_exercise s5_run
+wrist_ppg_exercise s6_low_resistance_bike
+wrist_ppg_exercise s6_run
+wrist_ppg_exercise s6_walk
+wrist_ppg_exercise s8_run
+wrist_ppg_exercise s8_walk
+wrist_ppg_exercise s9_walk
+T6 wrist exercise BeliefPPG win n=  3218 share={'retain': 0.0, 'not_verified': 0.223, 'flag': 0.742, 'discard': 0.034} MAE retain/flag/discard=[None, 20.08, None] caught=1.0 kept=0.0 C1=None C2=None | min C1=None C2=None
+t6 exit 0

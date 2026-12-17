@@ -1,0 +1,4 @@
+,eating,other_activity,rest,running,walking
+rest,0.029,0.007,0.963,0.001,0.0
+running,0.0,0.0,0.0,1.0,0.0
+walking,0.0,0.013,0.013,0.0,0.974

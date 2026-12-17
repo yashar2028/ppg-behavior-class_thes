@@ -1,0 +1,6 @@
+,cycling,other_activity,rest,running,stairs,walking
+other_activity,0.169,0.354,0.097,0.0,0.222,0.158
+rest,0.051,0.02,0.929,0.0,0.0,0.0
+running,0.0,0.086,0.0,0.072,0.021,0.822
+stairs,0.007,0.048,0.0,0.0,0.881,0.065
+walking,0.003,0.01,0.0,0.0,0.092,0.895

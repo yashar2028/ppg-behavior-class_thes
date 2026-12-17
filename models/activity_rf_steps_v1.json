@@ -1,0 +1,29 @@
+{
+ "features": [
+  "steps_cur",
+  "steps_prev",
+  "steps_next"
+ ],
+ "feature_set": "steps_v1",
+ "classes": [
+  "cycling",
+  "eating",
+  "other_activity",
+  "rest",
+  "running",
+  "stairs",
+  "walking"
+ ],
+ "trained_on": [
+  "ppg_dalia",
+  "wisdm2019",
+  "pamap2"
+ ],
+ "date": "2026-12-11",
+ "settings": {
+  "n_estimators": 300,
+  "min_samples_leaf": 5,
+  "class_weight": "balanced_subsample",
+  "random_state": 0
+ }
+}

@@ -1,0 +1,463 @@
+{
+ "_about": "Rule base of the behaviour-aware heart-rate tool (Tool_Specification_v0.1). Every value carries its source and evidence. 'assumption' = set by us, to be tested.",
+ "time_base": {
+  "window_s": 8,
+  "shift_s": 2,
+  "epoch_s": 30,
+  "output_s": 60,
+  "source": "PPG-DaLiA convention (8 s / 2 s); sleep-scoring convention (30-s epochs, Walch 2019); output per minute: assumption"
+ },
+ "wear": {
+  "temp_min_c": 32.0,
+  "acc_sd_min_g": 0.1,
+  "eda_min_us": 0.03,
+  "acc_sd_window_s": 1,
+  "smoothing_s": 60,
+  "min_worn_share": 0.5,
+  "source": "Van Der Donckt 2024 (worn if temp OR motion OR EDA; 1-min smoothing); min_worn_share 0.5 per minute: Kosik-Rose 2026",
+  "acc_only": {
+   "sd_max_mg": 13.0,
+   "window_s": 60,
+   "min_nonwear_min": 30,
+   "source": "Pagnamenta 2022 (lower-back sensor; sensitivity 64%) – weak, used only without temperature/EDA"
+  },
+  "temp_range_c": [
+   25.0,
+   40.0
+  ],
+  "temp_range_source": "Böttcher 2022 (off-body outside 25-40 C)",
+  "hr_presence": "a minute with heart-rate output counts as worn (devices report HR only with skin contact); overrides the motion-only rule, which mistakes quiet sleep for non-wear (Pagnamenta 2022). HR as wear proxy: Bailey 2025 (abstract only). Added during implementation"
+ },
+ "sleep_motion_only": {
+  "angle_change_max_deg": 5.0,
+  "min_duration_min": 5,
+  "angle_block_s": 5,
+  "main_period_max_gap_min": 30,
+  "source": "van Hees et al. 2015 angle-z rule, cited via Patterson 2023; parameter values to verify in the original (assumption)"
+ },
+ "intensity_enmo_mg": {
+  "rest_max": 25.8,
+  "walking_level_min": 41.4,
+  "source": "Bakrania 2016 Table 5, wrist ActiGraph: sedentary vs washing pots 25.8 mg, vs free-living walk 41.4 mg"
+ },
+ "recognition": {
+  "min_confidence": 0.6,
+  "source": "assumption",
+  "transition_before_s": 10,
+  "transition_after_s": 60,
+  "transition_source": "Van Oost 2025 (10 s before to 60 s after an onset)",
+  "model": {
+   "path": "models/activity_rf_v1.pkl",
+   "feature_set": "v1",
+   "trained_on": [
+    "ppg_dalia",
+    "wisdm2019",
+    "pamap2"
+   ],
+   "source": "Random forest on 19 orientation-invariant wrist-motion features per 30-s epoch (output/classifier/results.json); settings fixed a priori"
+  },
+  "transition_bridge": "A change between the rest group and the active group is also detected across uncertain/unknown blocks; the marked span then covers the whole uncertain stretch (10 s before its start to 60 s after the first block of the new group). Proposed by the user, 11 Dec 2026; adds no new threshold.",
+  "label_source_order": [
+   "user_tag",
+   "device_label",
+   "own_recognition",
+   "unknown"
+  ],
+  "device_labels": {
+   "lifesnaps_device": {
+    "device": "Fitbit Sense",
+    "trusted": [
+     "sleep",
+     "awake_in_sleep_period",
+     "walking",
+     "running"
+    ],
+    "not_trusted": {
+     "cycling": "automatic cycling detection 44-97 % accurate (Dorn 2019)",
+     "other_activity": "activity type not validated (Giurgiu 2023: 12 % of validation studies tested activity type)"
+    },
+    "source": "Sleep/wake: Haghayegh 2019 meta-analysis and Schyvens 2024 review (Fitbit vs polysomnography: sleep detected well, wake underestimated) – abstracts. Walking/running: Dorn 2019 (automatic detection accurate for outdoor walking and running) – abstract."
+   }
+  }
+ },
+ "quality": {
+  "grades": [
+   "invalid",
+   "low",
+   "medium",
+   "high"
+  ],
+  "Q2_plausibility": {
+   "hr_max": 220,
+   "hr_high_low_activity": [
+    190,
+    219
+   ],
+   "hr_min_high_activity": 40,
+   "ibi_s": [
+    0.3,
+    2.0
+   ],
+   "source": "Kosik-Rose 2026 (activity-dependent limits, here mapped to behaviour labels); Rehman 2024 (IBI 300-2000 ms)"
+  },
+  "Q3_coverage_min_rest": 0.4,
+  "Q3_source": "Davis-Wilson 2025: heart rate stable up to 60% missing at rest (proxy: 0 steps/min)",
+  "Q4_coverage_min_active": 0.9,
+  "Q4_source": "Davis-Wilson 2025: heart rate changes at 10% missing in light activity (proxy)",
+  "Q5_mad_max_mg": 10.9,
+  "Q5_source": "Charlton 2023: optimal MAD (5 s) threshold in the seated protocol dataset",
+  "Q6_active_cap": "medium",
+  "Q6_source": "Charlton 2023: the 12.9 mg threshold fails in walking – no tested limit for active behaviours (GAP)",
+  "Q7_transition": "low",
+  "Q7_source": "Van Oost 2025",
+  "Q8_stress_cap": "medium",
+  "Q8_source": "Charlton 2023: motion check not valid under stress",
+  "Q9_awake_in_sleep_cap": "medium",
+  "Q9_source": "Rehman 2024: HR error 12.6% awake vs 1.8% asleep",
+  "Q10_day_valid_share": 0.7,
+  "Q10_source": "Kosik-Rose 2026",
+  "Q12_crossover": {
+   "enabled": true,
+   "tolerance_hz": 0.1,
+   "harmonics": [
+    1,
+    2
+   ],
+   "source": "Bent 2020 (full text pp. 1, 4-5): optical heart-rate sensors lock onto periodic motion (walking, jogging) and mistake it for the heartbeat; no threshold given. Rule: active behaviour and heart rate (Hz) within 0.1 Hz (6 bpm) of the dominant motion frequency or its double -> low. Tolerance and harmonics: assumption, fixed 1 Dec 2026 before evaluation."
+  },
+  "missing_input": {
+   "rule": "If a check that the literature requires for the behaviour cannot run because the device lacks its input (e.g. Q5 without raw motion), the grade is at most medium ('not verified').",
+   "source": "Design principle D3 (11 Dec 2026): the framework vouches for a value only if every check required for that behaviour could be run. No new threshold."
+  },
+  "Q9_note": "D2 (11 Dec 2026): stays at medium. Rehman's 12.6 % is an average error (about 7-8 bpm at night, below the 10-bpm 'large error' mark) and movement while awake is caught by Q5."
+ },
+ "decision": {
+  "high": "retain",
+  "medium": "not_verified",
+  "low": "flag",
+  "invalid": "discard",
+  "_about": "Decided by signal quality only; the personal baseline never discards a value (25 Nov 2026). D1 (11 Dec 2026): medium = no check failed, but no tested check exists or could be run for this situation -> 'not_verified' (delivered, not vouched for). retain = verified; flag = a check failed or the situation is known to give large errors."
+ },
+ "baseline": {
+  "statistic": "median",
+  "spread": [
+   10,
+   90
+  ],
+  "window_days": 28,
+  "min_days": 3,
+  "min_minutes_per_day": 30,
+  "min_grade": "medium",
+  "settling": {
+   "_about": "Reference conditions for rest-type baselines (rest, eating, sleep). A rest-type minute counts toward the baseline only if (1) the person was already still for >= min_still_min full minutes before it, and (2) >= post_exercise_exclusion_min minutes have passed since the last moderate/vigorous minute. Minutes that fail are kept and graded as usual; they only do not enter the baseline, and in the output they carry a context flag. Time-based (not row-based): a data gap longer than max_gap_min ends a still run, because what happened in the gap is unknown. Activity history spans all recordings of the person held in the BaselineStore; activity before the first recording is unknown (treated as none).",
+   "applies_to": [
+    "rest",
+    "eating",
+    "sleep",
+    "awake_in_sleep_period"
+   ],
+   "min_still_min": 4,
+   "min_still_source": "Speed 2023 (PLOS Digit Health, 433 people, Fitbit): mean HR fall per inactive minute 2.99/3.22/0.96/0.42 bpm (day) for minutes 1-4; after 4 min < 1 bpm further fall vs 20 min; 'a minimum rest time of 4 minutes provides a reliable measurement' for most subjects. Caveat: in >13% of subjects HR had not settled at 15 min. Clinical practice: >= 5 min seated rest (assumption-level support). Our LifeSnaps check (src/check_settling.py, 71 people, 24,800 still runs after activity, daytime; corrected 11 Dec 2026: a minute with HR but no step row counts as 0 steps): HR +4.0 bpm above settled in the first still minute, +0.7 in the second, about 0 (|x| < 0.3) from the third on. In our data HR settles faster than in Speed; 4 min is kept as the conservative, published value.",
+   "post_exercise_exclusion_min": 210,
+   "post_exercise_source": "Presby 2023 (PLOS ONE, 23,665 runs, WHOOP): HR while motionless elevated for 180-210 min after a moderate or vigorous run (P<0.05); unchanged or reduced after a light run. Upper bound 210 min used. Our LifeSnaps check (corrected 11 Dec 2026; running/cycling, 23-30 people per bin): +10.4 bpm (0-30 min), +6.9 to +9.6 in every 30-min bin up to 210 min, +4.3 [1.5, 7.1] at 210-240, +2.6 [-0.0, 5.3] at 240-300: consistent with Presby; 210 min may be slightly short.",
+   "heavy_activity_labels": [
+    "running",
+    "cycling",
+    "other_activity",
+    "active_unknown"
+   ],
+   "heavy_activity_source": "Running and cycling: Presby 2023 (runs). other_activity (workouts, sport, aerobic, weights …) added 11 Dec 2026, POST-HOC from our LifeSnaps check (src/check_settling.py, 71 people, corrected step handling): settled daytime rest HR above the person's own rest HR at the same hour after Fitbit-logged other_activity: +11.1 bpm (0-30 min), +9.4 (30-60), +6.5 (60-90), +6.0 (90-120), +4.0 (120-150), +2.6 to +3.5 up to 210 min. active_unknown: conservative (activity seen, type not recognised). Walking and stairs NOT counted, OPEN QUESTION: after Fitbit-logged walks rest HR is also raised (+5.9 bpm at 0-30 min, falling to +2.6 at 240-300 min, CI excludes 0 throughout); Presby found no rise after light runs, and 'still' from steps cannot separate standing from sitting, so part of this may be posture. Counting walks would remove a large share of daytime rest. Intensity is not measured (label proxy; assumption).",
+   "max_gap_min": 2,
+   "max_gap_source": "assumption",
+   "flag_in_output": true
+  },
+  "strata": "day (08:00-21:59) / night (22:00-07:59) local time; source: Speed 2023 (+3.9 bpm day vs night); boundaries: assumption",
+  "exclude_tags": [
+   "stress",
+   "alcohol",
+   "illness"
+  ],
+  "source_window": "assumption"
+ },
+ "adjustments": [
+  {
+   "context": "room_temp_c",
+   "behaviours": [
+    "sleep"
+   ],
+   "rule": "step",
+   "steps": [
+    [
+     28.0,
+     32.0,
+     4.0
+    ]
+   ],
+   "apply": true,
+   "evidence": "1 study",
+   "source": "O'Connor 2025: median nocturnal HR 63 vs 59 bpm at 28-32 C vs < 24 C (24-28 C unchanged)"
+  },
+  {
+   "context": "alcohol_drinks_above_usual",
+   "behaviours": [
+    "sleep"
+   ],
+   "rule": "linear",
+   "delta_per_unit": 1.3,
+   "apply": true,
+   "evidence": "1 study, large n; derived",
+   "source": "Grosicki 2026: +2.4-2.8 bpm for one drink more than usual vs one less (two-drink contrast) -> ~1.2-1.4 bpm per drink, linearity assumed"
+  },
+  {
+   "context": "cycle_phase",
+   "behaviours": [
+    "sleep"
+   ],
+   "rule": "category",
+   "values": {
+    "mid_luteal": 2.38
+   },
+   "apply": true,
+   "evidence": "1 study",
+   "source": "Alzueta 2022: +2.38 bpm mid-luteal vs menses"
+  },
+  {
+   "context": "altitude_gain_m_first_24h",
+   "behaviours": [
+    "all"
+   ],
+   "rule": "linear",
+   "delta_per_unit": 0.0019,
+   "apply": true,
+   "evidence": "1 small study; derived",
+   "source": "Si 2024: 68.3 -> 76.5 bpm from 46 to 4300 m within 24 h of arrival (~1.9 bpm per 1000 m); reverses with acclimatisation (Liao 2025)"
+  },
+  {
+   "context": "outdoor_temp_c",
+   "behaviours": [
+    "all"
+   ],
+   "rule": "linear",
+   "delta_per_unit": 0.11,
+   "apply": false,
+   "evidence": "1 study",
+   "source": "Chen 2025: +0.11 bpm per 1 C daily mean temperature – too small to apply"
+  },
+  {
+   "context": "caffeine",
+   "behaviours": [
+    "all"
+   ],
+   "apply": false,
+   "evidence": "meta-analysis, abstract only",
+   "source": "Han 2024: no clear effect"
+  },
+  {
+   "context": "illness",
+   "behaviours": [
+    "all"
+   ],
+   "apply": false,
+   "flag": true,
+   "evidence": "abstracts",
+   "source": "Mishra 2020; Quer 2021: resting HR rises for days"
+  },
+  {
+   "context": "stress",
+   "behaviours": [
+    "all"
+   ],
+   "apply": false,
+   "flag": true,
+   "evidence": "3 studies",
+   "source": "van Lier 2020; Presby 2023: HR raised during and up to 30 min after"
+  }
+ ],
+ "omh_mapping": {
+  "sleep": {
+   "temporal_relationship_to_sleep": "during sleep"
+  },
+  "awake_in_sleep_period": {
+   "temporal_relationship_to_sleep": "during sleep"
+  },
+  "rest": {
+   "temporal_relationship_to_physical_activity": "at rest"
+  },
+  "walking": {
+   "temporal_relationship_to_physical_activity": "active"
+  },
+  "other_activity": {
+   "temporal_relationship_to_physical_activity": "active"
+  },
+  "light_activity": {
+   "temporal_relationship_to_physical_activity": "active"
+  },
+  "running": {
+   "temporal_relationship_to_physical_activity": "during exercise"
+  },
+  "cycling": {
+   "temporal_relationship_to_physical_activity": "during exercise"
+  },
+  "stairs": {
+   "temporal_relationship_to_physical_activity": "active"
+  },
+  "eating": {
+   "temporal_relationship_to_physical_activity": "at rest"
+  }
+ },
+ "device_classes": {
+  "C1": [
+   "hr"
+  ],
+  "C2": [
+   "hr",
+   "acc"
+  ],
+  "C3": [
+   "hr",
+   "acc",
+   "temp"
+  ],
+  "C4": [
+   "hr",
+   "acc",
+   "temp",
+   "eda",
+   "ppg",
+   "ibi"
+  ]
+ },
+ "rule_sets": {
+  "_about": "Check list per behaviour group (restructured 11 Dec 2026, user's proposal). Every window is checked against the list of its behaviour group. Each check ends as passed, failed, or not available (no tested limit exists, the input is missing, or the check is not valid in this situation). Grade: invalid if a hard check fails (Q1 worn, Q2 plausible, heart rate present); low if at least one check failed; medium ('not verified') if none failed but at least one is not available; high if every check ran and passed. The output reports the counts, e.g. '5 checks: 4 passed, 1 failed (Q5)'.",
+  "checks": {
+   "Q1": {
+    "name": "worn",
+    "hard": true,
+    "source": "Van Der Donckt 2024; Böttcher 2022"
+   },
+   "HR": {
+    "name": "heart rate present",
+    "hard": true,
+    "source": "grade definition"
+   },
+   "Q2": {
+    "name": "plausible value for the behaviour",
+    "hard": true,
+    "source": "Kosik-Rose 2026; Rehman 2024"
+   },
+   "Q3": {
+    "name": "coverage >= 40 % (rest group)",
+    "source": "Davis-Wilson 2025"
+   },
+   "Q4": {
+    "name": "coverage >= 90 % (active group)",
+    "source": "Davis-Wilson 2025"
+   },
+   "Q5": {
+    "name": "wrist motion <= 10.9 mg (rest group)",
+    "source": "Charlton 2023",
+    "not_available_when": {
+     "no motion data": "D3: input missing",
+     "stress tag (Q8)": "Charlton 2023: the motion check is not valid under stress"
+    }
+   },
+   "Q6": {
+    "name": "tested motion limit for activity",
+    "source": "Charlton 2023: the limit fails in walking; none exists for activity (literature gap)",
+    "always_not_available": true
+   },
+   "Q7": {
+    "name": "not in a transition (10 s before to 60 s after a change)",
+    "source": "Van Oost 2025"
+   },
+   "Q9": {
+    "name": "tested limit for being awake in the sleep period",
+    "source": "Rehman 2024: error 12.6 % awake vs 1.8 % asleep; no limit (D2)",
+    "always_not_available": true
+   },
+   "Q11": {
+    "name": "behaviour known",
+    "source": "ours: without the behaviour the limits cannot be chosen"
+   },
+   "Q12": {
+    "name": "heart rate not locked onto the motion rhythm",
+    "source": "Bent 2020; tolerance assumption",
+    "not_available_when": {
+     "no motion data": "D3: input missing"
+    }
+   }
+  },
+  "groups": {
+   "rest_group": {
+    "behaviours": [
+     "rest",
+     "eating",
+     "sleep"
+    ],
+    "checks": [
+     "Q1",
+     "HR",
+     "Q2",
+     "Q3",
+     "Q5",
+     "Q7"
+    ]
+   },
+   "night_awake": {
+    "behaviours": [
+     "awake_in_sleep_period"
+    ],
+    "checks": [
+     "Q1",
+     "HR",
+     "Q2",
+     "Q3",
+     "Q5",
+     "Q7",
+     "Q9"
+    ]
+   },
+   "active_group": {
+    "behaviours": [
+     "walking",
+     "stairs",
+     "running",
+     "cycling",
+     "other_activity",
+     "light_activity",
+     "active_unknown"
+    ],
+    "checks": [
+     "Q1",
+     "HR",
+     "Q2",
+     "Q4",
+     "Q6",
+     "Q7",
+     "Q12"
+    ]
+   },
+   "unknown": {
+    "behaviours": [
+     "unknown",
+     "uncertain"
+    ],
+    "checks": [
+     "Q1",
+     "HR",
+     "Q2",
+     "Q7",
+     "Q11"
+    ]
+   },
+   "not_worn": {
+    "behaviours": [
+     "not_worn"
+    ],
+    "checks": [
+     "Q1"
+    ]
+   }
+  }
+ }
+}
