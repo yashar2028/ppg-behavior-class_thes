@@ -1,0 +1,212 @@
+[
+ {
+  "subject": "S1",
+  "minutes": 154,
+  "decisions": {
+   "flag": 97,
+   "not_verified": 31,
+   "retain": 26
+  },
+  "not_discarded_with_hr": 154,
+  "records": 154,
+  "omh_errors": 0,
+  "extension_errors": 0,
+  "first": []
+ },
+ {
+  "subject": "S2",
+  "minutes": 137,
+  "decisions": {
+   "flag": 84,
+   "retain": 30,
+   "not_verified": 23
+  },
+  "not_discarded_with_hr": 137,
+  "records": 137,
+  "omh_errors": 0,
+  "extension_errors": 0,
+  "first": []
+ },
+ {
+  "subject": "S3",
+  "minutes": 146,
+  "decisions": {
+   "flag": 104,
+   "not_verified": 28,
+   "retain": 14
+  },
+  "not_discarded_with_hr": 146,
+  "records": 146,
+  "omh_errors": 0,
+  "extension_errors": 0,
+  "first": []
+ },
+ {
+  "subject": "S4",
+  "minutes": 153,
+  "decisions": {
+   "flag": 104,
+   "retain": 27,
+   "not_verified": 22
+  },
+  "not_discarded_with_hr": 153,
+  "records": 153,
+  "omh_errors": 0,
+  "extension_errors": 0,
+  "first": []
+ },
+ {
+  "subject": "S5",
+  "minutes": 155,
+  "decisions": {
+   "flag": 120,
+   "not_verified": 28,
+   "retain": 7
+  },
+  "not_discarded_with_hr": 155,
+  "records": 155,
+  "omh_errors": 0,
+  "extension_errors": 0,
+  "first": []
+ },
+ {
+  "subject": "S6",
+  "minutes": 88,
+  "decisions": {
+   "flag": 52,
+   "not_verified": 26,
+   "retain": 10
+  },
+  "not_discarded_with_hr": 88,
+  "records": 88,
+  "omh_errors": 0,
+  "extension_errors": 0,
+  "first": []
+ },
+ {
+  "subject": "S7",
+  "minutes": 156,
+  "decisions": {
+   "flag": 107,
+   "retain": 27,
+   "not_verified": 22
+  },
+  "not_discarded_with_hr": 156,
+  "records": 156,
+  "omh_errors": 0,
+  "extension_errors": 0,
+  "first": []
+ },
+ {
+  "subject": "S8",
+  "minutes": 135,
+  "decisions": {
+   "flag": 85,
+   "retain": 25,
+   "not_verified": 25
+  },
+  "not_discarded_with_hr": 135,
+  "records": 135,
+  "omh_errors": 0,
+  "extension_errors": 0,
+  "first": []
+ },
+ {
+  "subject": "S9",
+  "minutes": 143,
+  "decisions": {
+   "flag": 87,
+   "not_verified": 32,
+   "retain": 24
+  },
+  "not_discarded_with_hr": 143,
+  "records": 143,
+  "omh_errors": 0,
+  "extension_errors": 0,
+  "first": []
+ },
+ {
+  "subject": "S10",
+  "minutes": 178,
+  "decisions": {
+   "flag": 115,
+   "retain": 32,
+   "not_verified": 31
+  },
+  "not_discarded_with_hr": 178,
+  "records": 178,
+  "omh_errors": 0,
+  "extension_errors": 0,
+  "first": []
+ },
+ {
+  "subject": "S11",
+  "minutes": 151,
+  "decisions": {
+   "flag": 89,
+   "retain": 33,
+   "not_verified": 29
+  },
+  "not_discarded_with_hr": 151,
+  "records": 151,
+  "omh_errors": 0,
+  "extension_errors": 0,
+  "first": []
+ },
+ {
+  "subject": "S12",
+  "minutes": 132,
+  "decisions": {
+   "flag": 77,
+   "not_verified": 38,
+   "retain": 17
+  },
+  "not_discarded_with_hr": 132,
+  "records": 132,
+  "omh_errors": 0,
+  "extension_errors": 0,
+  "first": []
+ },
+ {
+  "subject": "S13",
+  "minutes": 153,
+  "decisions": {
+   "flag": 97,
+   "not_verified": 33,
+   "retain": 23
+  },
+  "not_discarded_with_hr": 153,
+  "records": 153,
+  "omh_errors": 0,
+  "extension_errors": 0,
+  "first": []
+ },
+ {
+  "subject": "S14",
+  "minutes": 150,
+  "decisions": {
+   "flag": 102,
+   "retain": 24,
+   "not_verified": 24
+  },
+  "not_discarded_with_hr": 150,
+  "records": 150,
+  "omh_errors": 0,
+  "extension_errors": 0,
+  "first": []
+ },
+ {
+  "subject": "S15",
+  "minutes": 133,
+  "decisions": {
+   "flag": 71,
+   "retain": 31,
+   "not_verified": 31
+  },
+  "not_discarded_with_hr": 133,
+  "records": 133,
+  "omh_errors": 0,
+  "extension_errors": 0,
+  "first": []
+ }
+]

@@ -1,0 +1,13 @@
+{
+ "records": 17272,
+ "omh_errors": 0,
+ "extension_errors": 0,
+ "first": [],
+ "comparison": {
+  "within usual range": 9547,
+  "below usual range": 2740,
+  "no baseline for this behaviour": 2549,
+  "baseline not yet available": 1486,
+  "above usual range": 950
+ }
+}

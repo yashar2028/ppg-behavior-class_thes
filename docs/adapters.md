@@ -46,6 +46,13 @@ The label mapping for every dataset is in `bhr/config/label_map.json`, with the 
 
 Observation: the E4's own heart rate responds late. Its correlation with the reference peaks at a shift of about 30–60 s, while the Galaxy Watch peaks at 3–5 s. The clocks are verified, so this is a property of the device algorithm and is not corrected.
 
+**Update 22 Dec 2026** (`docs/protocol_timing_check.md`, results in `output/timing`, report page *Timing and error limit*):
+
+- Measured for every person from the motion sensors: PPG-DaLiA clocks agree within 0.9 s; GalaxyPPG clocks differ by up to 3.2 s, one watch (P15) by 8.5 s. The paper describes no synchronisation for GalaxyPPG.
+- Middle delay of the device's heart rate after removing the clock difference: Galaxy Watch 6 s, E4 42–45 s.
+- Wrist PPG During Exercise: the device's sample-time channel and the row clock agree within 0.3 %. The "2–9 %" in the comment of `bhr/adapters/wrist_exercise.py` (frozen file) is wrong; it included the padding at the end of the records.
+- BeliefPPG 0.3.1 stamps its values 15 s too early (`src/check_timing_beliefppg.py`). The frozen runs T5 and T6 contain this shift.
+
 ## LifeSnaps preparation
 
 `src/prepare_lifesnaps.py` converts `fitbit.bson` (9.7 GB, 71.3 million records, 33 record types) once into `Data/prepared/lifesnaps`. It writes `heart_rate.parquet` (48.7 million rows), `steps.parquet`, one JSON-lines file per other type, and `types.json` with counts and examples. Wrist temperature is delivered only as a deviation from the person's baseline, so it is not used as a temperature channel. The device-label mapping (e.g. `exercise:Walk` → walking, `sleep:deep` → sleep) is in `label_map.json` under `lifesnaps_device`. These are **input** labels from the device, not truth.

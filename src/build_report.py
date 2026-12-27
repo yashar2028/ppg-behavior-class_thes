@@ -291,8 +291,8 @@ def per_record_block(key):
     rows = [[e(i), str(int(r.n)), f(r.ref), f(r.hr), f(r.err), str(int(r.nv)), str(int(r.fl))] for i, r in g.iterrows()]
     return (legend(("One row", "one recording (person_activity)"), ("Reference / Heart rate / Error", "medians over the recording's minutes, bpm"),
                    ("Not verified / Flag", "number of minutes with that decision")) +
-            "<p>Cycling records are close to the reference. Walking and running records are often far off. Not checked: in some walking records the "
-            "chest reference itself looks too low for walking (e.g. s1_walk, 57 bpm).</p>" +
+            "<p>Cycling records are close to the reference. Walking and running records are often far off. The low reference in s1_walk "
+            "(57 bpm at 2 km/h) was checked in the ECG on 22 Dec and is correct.</p>" +
             table(["Record", "Minutes", "Reference", "Heart rate", "Error", "Not verified", "Flag"], rows))
 
 
@@ -376,7 +376,9 @@ def overview_sections():
     rows = [sum_row(f'<a href="{fn}#{k}-results">{e(t)} · {e(DEVICES[k]["name"])}</a>', DEVICES[k]["main"]) for fn, t, ks, _ in DATASETS for k in ks]
     nvf = ("<p class='lg'>Not verified and Flag are not a ranking: Not verified holds active minutes that no tested check covers (Q6); Flag holds minutes, mostly at rest, "
            "where a check failed. Where the device is poor during activity (E4), Not verified can be further off than Flag.</p>")
-    return [S("decisions", "Decisions", dec), S("bands", "How far off, per decision", overview_bands() + nvf),
+    two = ("<p class='note'>Two error limits are reported. This page and the dataset pages use a flat 10 bpm (our assumption), without timing correction. "
+           "<a href='timing.html#rescored'>Timing and error limit</a> uses the published standard (10 % or 5 bpm, whichever is greater) with the clocks corrected.</p>")
+    return [S("decisions", "Decisions", dec + two), S("bands", "How far off, per decision", overview_bands() + nvf),
             S("results", "Results by dataset", SUM_LEGEND + table(["Dataset · device"] + SUM_HEAD[1:], rows) + note)]
 
 
@@ -443,6 +445,96 @@ def recognition_sections():
               table(["Test", "Correct", "Rest/active correct", "Rest as active", "Active as rest"], st))]
 
 
+# ---------------- timing and error limit (check of 22 Dec 2026, docs/protocol_timing_check.md) ----------------
+TI = load(O("timing", "results.json"), {})
+T_MAIN = [("T4_galaxyppg_watch", "GalaxyPPG · Galaxy Watch 5"), ("T4_galaxyppg_e4", "GalaxyPPG · Empatica E4"), ("T1_dalia", "PPG-DaLiA · Empatica E4")]
+
+
+def ci(x, k=100, d=0, u=" %"):
+    return NONE if x is None else f"{k * x[0]:.{d}f}{u} <span class='muted'>({k * x[1]:.{d}f}–{k * x[2]:.{d}f})</span>"
+
+
+def timing_sections():
+    import pandas as pd
+    off = {k: pd.read_csv(O("timing", f"clock_offsets_{k}.csv")) for k in ("galaxyppg_watch", "galaxyppg_e4", "ppg_dalia")}
+    rf = pd.read_csv(O("timing", "reference_check.csv")); rng = lambda d: f"{d.offset_s.abs().median():.1f} s <span class='muted'>(largest {d.offset_s.abs().max():.1f} s)</span>"
+    sync = (legend(("Authors' synchronisation", "what the dataset's paper or readme says"), ("Clock difference left", "measured here from the motion sensors of wrist and chest, without heart rate; middle value over the people"),
+                   ("Reference", "where the chest heart rate comes from")) +
+            table(["Dataset", "Authors' synchronisation", "Clock difference left", "Reference"], [
+                ["PPG-DaLiA", "Yes: double tap on the chest at start and end, drift corrected (readme)", rng(off["ppg_dalia"]), "ECG beats, checked by hand, mean per 8 s"],
+                ["GalaxyPPG · Galaxy Watch", "None described: every device logs its own UTC time (paper)", rng(off["galaxyppg_watch"]), "Polar H10's own heart rate, once per second"],
+                ["GalaxyPPG · E4", "None described: every device logs its own UTC time (paper)", rng(off["galaxyppg_e4"]), "Polar H10's own heart rate, once per second"],
+                ["Wrist PPG during exercise", "Start and stop times, checked by eye; up to 1.2 s off (paper)", "not measurable <span class='muted'>(no motion sensor on the chest)</span>", "ECG beats marked by hand"]]))
+    rows = []
+    for k, t in T_MAIN:
+        r = TI[k]; q = r["delay_iqr_s"]; p = r["pure_timing"]
+        rows.append([t, f"{q[1]:.0f} s <span class='muted'>({q[0]:.0f}–{q[2]:.0f})</span>", f"{r['delay_determinable']} of {r['delay_n']}", f(p["still"]["mean"]), f(p["active"]["mean"]), pc(p["all"]["over_standard"])])
+    late = (legend(("Delay", "how many seconds the wrist heart rate follows the chest heart rate, after removing the clock difference; middle person (middle half of the people)"),
+                   ("Measurable", "people whose delay could be determined"),
+                   ("Difference from delay alone", "the chest reference compared with itself, shifted by the delay: what a perfect but late device would show, in bpm per minute"),
+                   ("Counted as wrong", "share of minutes where that alone passes the error limit below")) +
+            table(["Dataset · device", "Delay", "Measurable", "Difference from delay alone, still", "Difference from delay alone, active", "Counted as wrong"], rows) +
+            f"<p>The chest strap is late too: Polar's own heart rate follows its raw ECG by {rf.polar_delay_s.median():.0f} s. Minute by minute the two differ by "
+            f"{REFD['mean']:.1f} bpm on average and by at most {REFD['p95']:.1f} bpm in 95 % of minutes, although nothing is wrong.</p>")
+    lim = ("<p><b>A value counts as wrong when it is off by more than 10 % of the chest heart rate or more than 5 bpm, whichever is greater.</b> This is the accuracy definition of the "
+           "US standard for heart-rate meters (ANSI), as quoted in J Med Internet Res 2018;20(7):e10108; the standard itself was not read. At 60 bpm the limit is 6 bpm, at 100 bpm it is 10, at 150 bpm it is 15. "
+           "It lies above the difference seen between two correct readings of the same strap. The flat 10 bpm on the other pages was our own assumption.</p>")
+    def score_rows(l, vs):
+        out = []
+        for k, t in T_MAIN + [("pooled_device_hr", "<b>All three together</b>")]:
+            for v, vt in vs:
+                x = TI[k]["scores"][l][v]
+                out.append([t, vt, str(x["n"]), ci(x["wrong_all"]), ci(x["wrong_kept"], d=1), ci(x["caught"]), ci(x["good_kept"]), ci(x["mae_kept"], 1, 1, ""), met(x["C1"]), met(x["C2"])])
+        return out
+    head = ["Dataset · device", "Comparison", "Minutes", "Wrong, all values", "Wrong, kept values", "Wrong values not kept", "Good values kept", "Error kept (bpm)", "C1", "C2"]
+    lg = legend(("As delivered", "clock difference removed, device delay left in: what a receiver gets (main result)"), ("Delay removed", "is the value right, apart from being late?"),
+                ("Brackets", "95 % interval over people"), ("C1", "error rises from Keep to Flag to Discard"), ("C2", "mean error of kept values at most 10 %"))
+    res = lg + table(head, score_rows("standard", [("B", "As delivered"), ("C", "Delay removed")]))
+    old = lg + "<p>The same comparison with the earlier flat limit of 10 bpm.</p>" + table(head, score_rows("10bpm", [("B", "As delivered"), ("C", "Delay removed")]))
+    bp = []
+    for k, t in (("T5_galaxyppg_watch_beliefppg", "Galaxy Watch PPG"), ("T5_galaxyppg_e4_beliefppg", "E4 PPG"), ("T6_wrist_exercise_beliefppg", "Shimmer3 PPG")):
+        for kk, vt in ((k, "as reported"), (k + "_fixed", "time stamp corrected")):
+            if kk in TI: x = TI[kk]["scores"]["standard"]["B"]; bp.append([t, vt, str(x["n"]), ci(x["mae_all"], 1, 1, ""), ci(x["wrong_all"]), ci(x["wrong_kept"], d=1), ci(x["mae_kept"], 1, 1, "")])
+    bel = ("<p>Found in this check: the published package BeliefPPG stamps each value 15 s too early. It affects only the runs where heart rate was computed from raw PPG "
+           "(two variants and the Shimmer3 dataset), not the results above. These runs were repeated with the corrected stamp; the other pages still show the frozen run.</p>" +
+           legend(("As reported / corrected", "before and after the 15-s correction"), ("Brackets", "95 % interval over people"), ("none", "no value was kept")) +
+           table(["Heart rate from", "Run", "Minutes", "Error, all (bpm)", "Wrong, all values", "Wrong, kept values", "Error kept (bpm)"], bp))
+    return [S("sync", "Were the devices synchronised?", sync), S("delay", "How late is the wrist device?", late), S("limit", "From when is a difference an error?", lim),
+            S("rescored", "Result with timing and the standard limit", res), S("old-limit", "Same, with the earlier 10 bpm", old), S("beliefppg", "Time-stamp mistake in BeliefPPG", bel)]
+
+
+REFD = load(O("timing", "reference_check.json"), {})
+
+
+# ---------------- less data (U4, 24 Dec 2026, docs/protocol_less_context.md) ----------------
+LC = load(O("less_context", "results.json"), {})
+
+
+def less_sections():
+    names = [("galaxyppg_watch", "GalaxyPPG · Galaxy Watch 5"), ("galaxyppg_e4", "GalaxyPPG · Empatica E4"), ("ppg_dalia", "PPG-DaLiA · Empatica E4"), ("pooled", "<b>All three together</b>")]
+    lv = [("B_motion", "Heart rate + raw motion"), ("C_steps", "Heart rate + steps per minute"), ("D_hr_only", "Heart rate only")]
+    def cell(o, d):
+        n = o["count"].get(d, 0)
+        if not n: return NONE
+        w = o["wrong"]["standard"].get(d)
+        return f"{pc(n / o['n'])} <span class='muted'>· {pc(w[2]) if w else 'no value'} wrong</span>"
+    rows = [[t, lt, str(o["n"]), pc(o["wrong"]["standard"]["all"][2])] + [cell(o, d) for d in DEC] for k, t in names for l, lt in lv for o in [LC[k]["levels"][l]]]
+    lg = legend(("What arrives", "the data the framework receives; the heart-rate values are the same device's in all three"), ("Wrong", "more than 10 % or 5 bpm off, whichever is greater, clocks corrected"),
+                ("Decision columns", "share of all minutes · how many of them are wrong"), L_NONE)
+    main = lg + table(["Dataset · device", "What arrives", "Minutes", "Wrong, all values", "Keep", "Not verified", "Flag", "Discard"], rows) + (
+        "<p class='note'>That nothing is kept without raw motion follows from the rules: at rest the hand-movement check (Q5) needs it, and with heart rate only the behaviour is unknown (Q11). "
+        "Steps are simulated from the wrist motion; these datasets contain no steps counted by a vendor. With steps and with heart rate only, one heart-rate value per 5 s is used.</p>")
+    c = lambda x: f"{100 * x[0]:.1f} % <span class='muted'>({100 * x[1]:.1f}–{100 * x[2]:.1f})</span>"
+    pts = lambda x: f"+{100 * x[0]:.1f} points <span class='muted'>({100 * x[1]:.1f}–{100 * x[2]:.1f})</span>"
+    r2 = [[t, lt, f"{c(q['b'])} <span class='muted'>of {q['n_b']}</span>", f"{c(q['a'])} <span class='muted'>of {q['n_a']}</span>", pts(q["diff"])]
+          for k, t in names for l, lt in (("standard", "10 % or 5 bpm"), ("10bpm", "10 bpm")) for q in [LC[k]["question2"][l]]]
+    sec = (legend(("Kept, with raw motion", "wrong values among the minutes marked Keep"), ("Resting, with steps only", "wrong values among the minutes recognised as rest, eating or sleep where no check failed (Not verified)"),
+                  ("Brackets", "95 % interval over people"), ("of n", "minutes")) +
+           table(["Dataset · device", "Error limit", "Wrong: kept, with raw motion", "Wrong: resting, with steps only", "Difference"], r2) +
+           "<p>With steps only, resting values are wrong more often than kept values, but less often than all values taken together. A Keep rule based on steps would therefore be weaker than the present one; it is not part of the framework.</p>")
+    return [S("levels", "What can be kept when less data arrives", main), S("steps-rest", "Are resting values good enough with steps only?", sec)]
+
+
 def freeze_sections():
     return [S("freeze", "Checksums", f"<p>Frozen {e(FR.get('frozen_at', '–'))}, before the final run. Combined SHA-256 <code>{e(FR.get('combined_sha256', '–'))}</code>. "
               "A changed file would give a different checksum.</p>" + table(["File", "SHA-256"], [[e(k), f"<code>{e(v)}</code>"] for k, v in FR.get("files", {}).items()]))]
@@ -453,6 +545,10 @@ PAGES = [("index.html", "Start", "Overview", "Final evaluation results", "Device
         [(fn, "Datasets", t, t, txt, (lambda ks=ks: [s for k in ks for s in device_sections(k, len(ks) > 1)])) for fn, t, ks, txt in DATASETS] + \
         [("walch.html", "Datasets", "Walch 2019 (sleep)", "Walch 2019 · Apple Watch at night",
           "31 nights against the sleep lab. No reference heart rate: this checks sleep/wake recognition only.", sleep_sections),
+         ("timing.html", "Method checks", "Timing and error limit", "Timing and error limit",
+          "Added 22 Dec 2026. How much of the wrist-chest difference is timing, and from when it is an error. Decisions and values are those of the frozen run.", timing_sections),
+         ("less_data.html", "Method checks", "When less data arrives", "When less data arrives",
+          "Added 24 Dec 2026. The same recordings and the same frozen rules, but the framework receives less than the raw motion signal.", less_sections),
          ("recognition.html", "Method checks", "Behaviour recognition", "Behaviour recognition", "The behaviour picks the check list. Frozen model, not retrained.", recognition_sections),
          ("freeze.html", "Method checks", "Freeze record", "Freeze record", "What was locked before the final run.", freeze_sections)]
 
